@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIH Asha Workers Portal | K Rohidas Shenoy</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <div class="container nav-container">
+            <a href="../../index.html" class="logo">K Rohidas Shenoy</a>
+            <ul class="nav-menu">
+                <li><a href="../../index.html#home">Home</a></li>
+                <li><a href="../../index.html#projects">Projects</a></li>
+                <li><a href="../../index.html#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Header -->
+    <header class="project-header">
+        <div class="container">
+            <h1>Telemedicine Portal for Asha Workers</h1>
+            <p class="project-subtitle">Smart India Hackathon Showcase</p>
+        </div>
+    </header>
+
+    <!-- Project Content -->
+    <section class="project-details">
+        <div class="container">
+            <!-- Project Metadata -->
+            <div class="project-meta">
+                <div class="meta-item">
+                    <h3>Role</h3>
+                    <p>Frontend Developer</p>
+                </div>
+                <div class="meta-item">
+                    <h3>Tech Stack</h3>
+                    <p>React 19, Tailwind, Jitsi</p>
+                </div>
+                <div class="meta-item">
+                    <h3>Key Feature</h3>
+                    <p>Low-Bandwidth Telemed</p>
+                </div>
+            </div>
+
+            <!-- Content Grid with Sidebar -->
+            <div class="project-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px;">
+
+                <!-- Left Column -->
+                <div class="content-column">
+                    <img src="../../assets/images/sih-asha.png" alt="Telemedicine Interface"
+                        onerror="this.src='https://via.placeholder.com/800x400?text=Telemedicine+Portal'"
+                        style="width: 100%; border-radius: 15px; margin-bottom: 30px; box-shadow: var(--shadow-lg);">
+
+                    <div class="project-content-block">
+                        <h2>Project Overview</h2>
+                        <p>
+                            A specialized telemedicine tool designed for rural healthcare. It enables Asha workers to
+                            connect patients with doctors even in low-bandwidth environments, bridging the gap to
+                            specialized care.
+                        </p>
+                    </div>
+
+                    <div class="project-content-block">
+                        <h2>Technical Architecture</h2>
+                        <ul style="list-style: none; padding-left: 20px; border-left: 2px solid var(--primary);">
+                            <li style="margin-bottom: 10px;"><strong>Frontend:</strong> React 19 + Vite + Tailwind CSS
+                                v4.</li>
+                            <li style="margin-bottom: 10px;"><strong>Real-time Communication:</strong> Jitsi Meet SDK /
+                                WebRTC.</li>
+                            <li style="margin-bottom: 10px;"><strong>UI/UX:</strong> Framer Motion for smooth
+                                transitions using <code>lucide-react</code> icons.</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-content-block">
+                        <h2>Key Features & Implementation</h2>
+                        <p>Developed as a responsive web app focused on ease of access:</p>
+                        <ul>
+                            <li><strong>Video Integration:</strong> Used <code>@jitsi/react-sdk</code> for creating
+                                secure video rooms.</li>
+                            <li><strong>Styling:</strong> Latest Tailwind v4 for zero-runtime CSS generation.</li>
+                            <li><strong>Seamless Routing:</strong> <code>react-router-dom</code> for smooth navigation.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="project-content-block">
+                        <h2>Performance Validation</h2>
+                        <p>Tested specifically for low-bandwidth scenarios (simulated 3G) to ensure video stability and
+                            reliability in the field.</p>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar -->
+                <div class="sidebar">
+                    <div class="project-content-block" style="position: sticky; top: 100px;">
+                        <h2>Tech Stack</h2>
+                        <div class="project-tags">
+                            <span class="tag">React 19</span>
+                            <span class="tag">TailwindCSS</span>
+                            <span class="tag">Jitsi SDK</span>
+                            <span class="tag">Framer Motion</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 K Rohidas Shenoy. All rights reserved.</p>
+    </footer>
+
+    <script src="../../assets/js/script.js"></script>
+</body>
+
+</html>

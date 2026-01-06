@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 3: RESTful API Docs | K Rohidas Shenoy</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        .endpoint {
+            background: #fdfdfd;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .endpoint-header {
+            padding: 15px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .method {
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            color: white;
+            margin-right: 15px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .get {
+            background-color: #61affe;
+        }
+
+        .post {
+            background-color: #49cc90;
+        }
+
+        .put {
+            background-color: #fca130;
+        }
+
+        .delete {
+            background-color: #f93e3e;
+        }
+
+        .path {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            flex-grow: 1;
+        }
+
+        .endpoint-body {
+            padding: 20px;
+            display: none;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .endpoint.active .endpoint-body {
+            display: block;
+        }
+
+        pre {
+            background: #2d3436;
+            color: #dfe6e9;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <script>
+        function toggleEndpoint(element) {
+            element.parentElement.classList.toggle('active');
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Assignment 3: RESTful API Documentation</h1>
+            <p><strong>Project:</strong> Blog & Notes Backend API (Node.js & Express)</p>
+            <p>This documentation outlines the endpoints available in the backend system deployed on Render/Heroku.</p>
+        </header>
+
+        <section>
+            <h2>Available Endpoints</h2>
+
+            <!-- GET /posts -->
+            <div class="endpoint">
+                <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/v1/posts</span>
+                    <span style="font-size: 0.8em; color: #666;">Fetch all blog posts</span>
+                </div>
+                <div class="endpoint-body">
+                    <p>Returns a list of all available blog posts.</p>
+                    <h4>Response Example (200 OK):</h4>
+                    <pre>
+[
+  {
+    "id": 1,
+    "title": "Introduction to MERN Stack",
+    "content": "MERN stands for MongoDB, Express, React, Node...",
+    "author": "Rohidas",
+    "createdAt": "2025-10-12T08:00:00Z"
+  },
+  {
+    "id": 2,
+    "title": "Understanding REST APIs",
+    "content": "REST implies architectural style for distributed hypermedia...",
+    "author": "Rohidas",
+    "createdAt": "2025-10-15T09:30:00Z"
+  }
+]
+</pre>
+                </div>
+            </div>
+
+            <!-- POST /posts -->
+            <div class="endpoint">
+                <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                    <span class="method post">POST</span>
+                    <span class="path">/api/v1/posts</span>
+                    <span style="font-size: 0.8em; color: #666;">Create a new post</span>
+                </div>
+                <div class="endpoint-body">
+                    <p>Creates a new blog post. Requires authentication.</p>
+                    <h4>Request Body:</h4>
+                    <pre>
+{
+  "title": "My New Post",
+  "content": "This is the content of the post..."
+}
+</pre>
+                    <h4>Response Example (201 Created):</h4>
+                    <pre>
+{
+  "message": "Post created successfully",
+  "postId": 3
+}
+</pre>
+                </div>
+            </div>
+
+            <!-- POST /login -->
+            <div class="endpoint">
+                <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                    <span class="method post">POST</span>
+                    <span class="path">/api/v1/auth/login</span>
+                    <span style="font-size: 0.8em; color: #666;">User Login</span>
+                </div>
+                <div class="endpoint-body">
+                    <p>Authenticates a user and returns a JWT token.</p>
+                    <h4>Request Body:</h4>
+                    <pre>
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+</pre>
+                    <h4>Response Example (200 OK):</h4>
+                    <pre>
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "id": "u123",
+    "name": "John Doe"
+  }
+}
+</pre>
+                </div>
+            </div>
+
+        </section>
+
+        <a href="../index.html" class="back-link">&larr; Back to Portfolio</a>
+    </div>
+</body>
+
+</html>

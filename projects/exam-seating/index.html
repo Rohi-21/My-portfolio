@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Seating Arrangement | K Rohidas Shenoy</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <div class="container nav-container">
+            <a href="../../index.html" class="logo">K Rohidas Shenoy</a>
+            <ul class="nav-menu">
+                <li><a href="../../index.html#home">Home</a></li>
+                <li><a href="../../index.html#projects">Projects</a></li>
+                <li><a href="../../index.html#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Header -->
+    <header class="project-header">
+        <div class="container">
+            <h1>Exam Seating Arrangement</h1>
+            <p class="project-subtitle">Automated Allocation System</p>
+        </div>
+    </header>
+
+    <!-- Project Content -->
+    <section class="project-details">
+        <div class="container">
+            <!-- Project Metadata -->
+            <div class="project-meta">
+                <div class="meta-item">
+                    <h3>Role</h3>
+                    <p>Full Stack Developer</p>
+                </div>
+                <div class="meta-item">
+                    <h3>Tech Stack</h3>
+                    <p>React, Node.js, PostgreSQL</p>
+                </div>
+                <div class="meta-item">
+                    <h3>Key Feature</h3>
+                    <p>Conflict-free Allocation</p>
+                </div>
+            </div>
+
+            <!-- Content Grid with Sidebar -->
+            <div class="project-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px;">
+
+                <!-- Left Column -->
+                <div class="content-column">
+                    <img src="../../assets/images/exam-seating.png" alt="Exam Seating Interface"
+                        onerror="this.src='https://via.placeholder.com/800x400?text=Exam+Seating+Preview'"
+                        style="width: 100%; border-radius: 15px; margin-bottom: 30px; box-shadow: var(--shadow-lg);">
+
+                    <div class="project-content-block">
+                        <h2>Project Overview</h2>
+                        <p>
+                            Manual conflict management in exam seating is complex. This system provides an automated,
+                            optimized solution to generate seating arrangements that ensure no two students of the same
+                            subject sit side-by-side.
+                        </p>
+                        <h3>Outcomes</h3>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 30px;">
+                            <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                    style="color: var(--primary); margin-right: 10px;"></i>Conflict-free seating
+                                guaranteed.</li>
+                            <li style="margin-bottom: 10px;"><i class="fas fa-check-circle"
+                                    style="color: var(--primary); margin-right: 10px;"></i>Maximized room utilization.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="project-content-block">
+                        <h2>Technical Architecture</h2>
+                        <ul style="list-style: none; padding-left: 20px; border-left: 2px solid var(--primary);">
+                            <li style="margin-bottom: 10px;"><strong>Frontend:</strong> React + Vite + Shadcn UI +
+                                Tailwind CSS.</li>
+                            <li style="margin-bottom: 10px;"><strong>Backend:</strong> Node.js server with custom
+                                allocation algorithms.</li>
+                            <li style="margin-bottom: 10px;"><strong>Database:</strong> PostgreSQL (Supabase) for
+                                structured data storage.</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-content-block">
+                        <h2>Key Features</h2>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 10px;"><strong>Algorithmic Allocation:</strong> Custom logic to
+                                distribute students evenly.</li>
+                            <li style="margin-bottom: 10px;"><strong>PDF Generation:</strong> Uses <code>jspdf</code> to
+                                create printable charts instantly.</li>
+                            <li style="margin-bottom: 10px;"><strong>Admin Control:</strong>
+                                <code>create-admin.js</code> script for bootstrapping access.</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-content-block">
+                        <h2>Validation</h2>
+                        <ul>
+                            <li><strong>Unit Testing:</strong> Tested allocation logic with various class sizes.</li>
+                            <li><strong>Database Connection:</strong> Verified via `test_db_connection.js`.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar -->
+                <div class="sidebar">
+                    <div class="project-content-block" style="position: sticky; top: 100px;">
+                        <h2>Tech Stack</h2>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Shadcn UI</span>
+                            <span class="tag">jsPDF</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 K Rohidas Shenoy. All rights reserved.</p>
+    </footer>
+
+    <script src="../../assets/js/script.js"></script>
+</body>
+
+</html>

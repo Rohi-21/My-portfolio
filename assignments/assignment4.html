@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 4: Movie Search App | K Rohidas Shenoy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e50914;
+            --dark: #141414;
+            --light: #f5f5f5;
+            --gray: #808080;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        /* Search Section */
+        .search-container {
+            padding: 40px 20px;
+            text-align: center;
+            background-image: linear-gradient(to bottom, rgba(20, 20, 20, 0.8), var(--dark)), url('https://assets.nflxext.com/ffe/siteui/vlv3/f85718e1-fc6d-4954-bca0-f5eaf78e0842/ea44b42b-ba19-4f35-ad27-45090e34a897/IN-en-20230918-popsignuptwoweeks-perspective_alpha_website_large.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .search-box {
+            display: flex;
+            width: 100%;
+            max-width: 600px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #333;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        input {
+            flex-grow: 1;
+            padding: 15px 20px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        button.search-btn {
+            padding: 0 30px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button.search-btn:hover {
+            background-color: #f40612;
+        }
+
+        /* Grid */
+        .app-container {
+            max-width: 1200px;
+            margin: -50px auto 40px;
+            /* Overlap effect */
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .movie-card {
+            background: #1f1f1f;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            z-index: 20;
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background-color: #333;
+        }
+
+        .movie-info {
+            padding: 15px;
+        }
+
+        .movie-title {
+            font-weight: 600;
+            margin: 0 0 5px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .movie-meta {
+            color: var(--gray);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rating {
+            color: #46d369;
+            font-weight: bold;
+            font-size: 0.8rem;
+            border: 1px solid #46d369;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: #181818;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        @media(min-width: 768px) {
+            .modal-content {
+                flex-direction: row;
+                height: 500px;
+            }
+        }
+
+        .modal-poster {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        @media(min-width: 768px) {
+            .modal-poster {
+                width: 40%;
+                height: 100%;
+            }
+        }
+
+        .modal-details {
+            padding: 30px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            margin-top: 0;
+        }
+
+        .modal-meta {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        .modal-summary {
+            line-height: 1.6;
+            color: #ddd;
+        }
+
+        .tag {
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 50px;
+            color: var(--gray);
+            text-decoration: none;
+            padding-bottom: 20px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        /* Spinner */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: var(--primary);
+            animation: spin 1s linear infinite;
+            margin: 50px auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="#" class="logo">MOVIELAND</a>
+        <div style="color: white;">Assignment 4 Demo</div>
+    </header>
+
+    <div class="search-container">
+        <h1>Unlimited movies, TV shows, and more.</h1>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for a movie (e.g., Star Wars)...">
+            <button class="search-btn" onclick="searchMovies()">Search</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <h3 id="resultTitle" style="color: var(--gray); font-weight: normal; margin-bottom: 20px;">Trending Now</h3>
+        <div class="spinner" id="loadingSpinner"></div>
+        <div class="movies-grid" id="moviesGrid">
+            <!-- Movies will be injected here -->
+        </div>
+
+        <a href="../index.html" class="back-link">&larr; Back to Portfolio</a>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="movieModal" onclick="if(event.target === this) closeModal()">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <img src="" alt="Poster" class="modal-poster" id="modalPoster">
+            <div class="modal-details">
+                <h2 class="modal-title" id="modalTitle">Movie Title</h2>
+                <div class="modal-meta" id="modalMeta">
+                    <span id="modalYear">2023</span> | <span id="modalRating" class="rating">8.5</span>
+                </div>
+                <div id="modalGenres" style="margin-bottom: 15px;"></div>
+                <div class="modal-summary" id="modalSummary">
+                    Plot summary goes here...
+                </div>
+                <a href="#" target="_blank" id="modalLink" class="search-btn"
+                    style="display: inline-block; margin-top: 20px; text-decoration: none; border-radius: 4px; padding: 10px 20px;">View
+                    on TVMaze</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://api.tvmaze.com/search/shows?q=';
+        const moviesGrid = document.getElementById('moviesGrid');
+        const spinner = document.getElementById('loadingSpinner');
+        const searchInput = document.getElementById('searchInput');
+
+        // Modal Elements
+        const modal = document.getElementById('movieModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPoster = document.getElementById('modalPoster');
+        const modalYear = document.getElementById('modalYear');
+        const modalRating = document.getElementById('modalRating');
+        const modalSummary = document.getElementById('modalSummary');
+        const modalGenres = document.getElementById('modalGenres');
+        const modalLink = document.getElementById('modalLink');
+
+        async function fetchMovies(query) {
+            moviesGrid.innerHTML = '';
+            spinner.style.display = 'block';
+            document.getElementById('resultTitle').innerText = query ? `Results for "${query}"` : 'Trending Now';
+
+            try {
+                // If query is empty, default to a predefined list to show something 'Trending'
+                const searchTerm = query || 'Avengers';
+                const response = await fetch(API_URL + searchTerm);
+                const data = await response.json();
+
+                spinner.style.display = 'none';
+
+                if (data.length === 0) {
+                    moviesGrid.innerHTML = '<p style="text-align: center; width: 100%; color: var(--gray);">No matches found.</p>';
+                    return;
+                }
+
+                data.forEach(item => {
+                    const show = item.show;
+                    const poster = show.image ? show.image.medium : 'https://via.placeholder.com/210x295/333/888?text=No+Image';
+                    const rating = show.rating.average ? show.rating.average : 'N/A';
+                    const year = show.premiered ? show.premiered.split('-')[0] : 'Unknown';
+
+                    const card = document.createElement('div');
+                    card.className = 'movie-card';
+                    card.innerHTML = `
+                        <img src="${poster}" class="movie-poster" alt="${show.name}">
+                        <div class="movie-info">
+                            <h3 class="movie-title">${show.name}</h3>
+                            <div class="movie-meta">
+                                <span>${year}</span>
+                                <span class="rating">${rating}</span>
+                            </div>
+                        </div>
+                    `;
+                    card.onclick = () => openModal(show);
+                    moviesGrid.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                spinner.style.display = 'none';
+                moviesGrid.innerHTML = '<p style="color: red; text-align: center;">Error loading data. Please try again.</p>';
+            }
+        }
+
+        function openModal(show) {
+            modalTitle.innerText = show.name;
+            modalPoster.src = show.image ? show.image.original : 'https://via.placeholder.com/400x600/333/888?text=No+Image';
+            modalYear.innerText = show.premiered ? show.premiered.split('-')[0] : 'N/A';
+            modalRating.innerText = show.rating.average || 'N/A';
+            modalSummary.innerHTML = show.summary || 'No summary available.';
+            modalLink.href = show.url;
+
+            modalGenres.innerHTML = show.genres.map(g => `<span class="tag">${g}</span>`).join('');
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        function searchMovies() {
+            const query = searchInput.value.trim();
+            if (query) fetchMovies(query);
+        }
+
+        // Trigger search on Enter key
+        searchInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                searchMovies();
+            }
+        });
+
+        // Initial fetch
+        fetchMovies('');
+
+    </script>
+</body>
+
+</html>

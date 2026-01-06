@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Portfolio of K Rohidas Shenoy - Full Stack Developer | Web Technologies | MERN Stack">
+    <meta name="keywords" content="Web Developer, Portfolio, MERN Stack, React, Node.js, MongoDB">
+    <meta name="author" content="K Rohidas Shenoy">
+
+    <title>K Rohidas Shenoy | Portfolio</title>
+
+    <!-- Open Graph for better social sharing -->
+    <meta property="og:title" content="K Rohidas Shenoy | Portfolio">
+    <meta property="og:description" content="Full Stack Developer specializing in MERN Stack">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <div class="container nav-container">
+            <a href="#home" class="logo">K Rohidas Shenoy</a>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#learnings">Learnings</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="container">
+            <h1>K Rohidas Shenoy</h1>
+            <h2>Full Stack Developer | MERN Stack</h2>
+            <p style="font-size: 1.1em; color: var(--text-light); margin-bottom: 20px;">
+                5th Semester | Computer Science & Engineering
+            </p>
+            <div style="margin-top: 30px;">
+                <a href="#projects" class="btn">View Projects</a>
+                <a href="#contact" class="btn"
+                    style="background: transparent; border: 2px solid white; margin-left: 10px;">Contact Me</a>
+                <a href="#" class="btn"
+                    style="background: white; color: var(--primary); margin-left: 10px; border: 2px solid white;"><i
+                        class="fas fa-file-alt" style="margin-right: 5px;"></i> Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <!-- Profile Placeholder -->
+                <div class="profile-placeholder"
+                    style="width: 200px; height: 200px; background: var(--gradient-main); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-lg); color: white; font-size: 4em;">
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div class="about-text">
+                    <p>
+                        I’m <strong>K Rohidas Shenoy</strong> (USN: 01FE23BCS240)—a Full Stack Developer who believes
+                        that
+                        every bug is just an undocumented feature waiting to be fixed.
+                    </p>
+                    <p>
+                        My journey involves convincing computers to do what I want (they can be stubborn) and turning
+                        abstract ideas into robust MERN stack applications. I thrive in the chaos of
+                        <code>npm install</code> and the satisfaction of a clean console.
+                    </p>
+                    <p>
+                        When I’m not debugging my own logic or battling CSS, I’m building scalable systems and exploring
+                        new
+                        tech. I bring energy, curiosity, and a slight caffeine addiction to every project I touch.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+
+            <div class="skills-category-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+
+                <!-- Languages -->
+                <div class="skill-category">
+                    <h3 style="margin-bottom: 15px; border-bottom: 2px solid var(--primary); display: inline-block;">
+                        Languages</h3>
+                    <div class="skill-item" style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between;"><span>JavaScript</span>
+                            <span>Advanced</span>
+                        </div>
+                        <div style="background: #e2e8f0; height: 8px; border-radius: 4px; margin-top: 5px;">
+                            <div style="width: 90%; height: 100%; background: var(--primary); border-radius: 4px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between;"><span>Java</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div style="background: #e2e8f0; height: 8px; border-radius: 4px; margin-top: 5px;">
+                            <div style="width: 75%; height: 100%; background: var(--primary); border-radius: 4px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between;"><span>Python</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div style="background: #e2e8f0; height: 8px; border-radius: 4px; margin-top: 5px;">
+                            <div style="width: 70%; height: 100%; background: var(--primary); border-radius: 4px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between;"><span>C/C++</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div style="background: #e2e8f0; height: 8px; border-radius: 4px; margin-top: 5px;">
+                            <div style="width: 65%; height: 100%; background: var(--primary); border-radius: 4px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frameworks & Libraries -->
+                <div class="skill-category">
+                    <h3 style="margin-bottom: 15px; border-bottom: 2px solid var(--secondary); display: inline-block;">
+                        Frameworks</h3>
+                    <div class="skill-item" style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between;"><span>React.js</span>
+                            <span>Advanced</span>
+                        </div>
+                        <div style="background: #e2e8f0; height: 8px; border-radius: 4px; margin-top: 5px;">
+                            <div style="width: 85%; height: 100%; background: var(--secondary); border-radius: 4px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between;"><span>Node.js / Express</span>
+                            <span>Advanced</span>
+                        </div>
+                        <div style="background: #e2e8f0; height: 8px; border-radius: 4px; margin-top: 5px;">
+                            <div style="width: 80%; height: 100%; background: var(--secondary); border-radius: 4px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between;"><span>HTML5 / CSS3</span>
+                            <span>Advanced</span>
+                        </div>
+                        <div style="background: #e2e8f0; height: 8px; border-radius: 4px; margin-top: 5px;">
+                            <div style="width: 95%; height: 100%; background: var(--secondary); border-radius: 4px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between;"><span>Tailwind CSS</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div style="background: #e2e8f0; height: 8px; border-radius: 4px; margin-top: 5px;">
+                            <div style="width: 75%; height: 100%; background: var(--secondary); border-radius: 4px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & Databases -->
+                <div class="skill-category">
+                    <h3 style="margin-bottom: 15px; border-bottom: 2px solid var(--accent); display: inline-block;">
+                        Tools & DB</h3>
+                    <div class="skill-item" style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between;"><span>MongoDB</span>
+                            <span>Advanced</span>
+                        </div>
+                        <div style="background: #e2e8f0; height: 8px; border-radius: 4px; margin-top: 5px;">
+                            <div style="width: 85%; height: 100%; background: var(--accent); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between;"><span>MySQL / PostgreSQL</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div style="background: #e2e8f0; height: 8px; border-radius: 4px; margin-top: 5px;">
+                            <div style="width: 70%; height: 100%; background: var(--accent); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between;"><span>Git / GitHub</span>
+                            <span>Advanced</span>
+                        </div>
+                        <div style="background: #e2e8f0; height: 8px; border-radius: 4px; margin-top: 5px;">
+                            <div style="width: 85%; height: 100%; background: var(--accent); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item" style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between;"><span>Postman</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div style="background: #e2e8f0; height: 8px; border-radius: 4px; margin-top: 5px;">
+                            <div style="width: 75%; height: 100%; background: var(--accent); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Course Project Section -->
+    <section id="course-project">
+        <div class="container">
+            <h2 class="section-title">Course Project</h2>
+            <div class="projects-grid">
+                <!-- Project 1: Hostel Maintenance Portal -->
+                <div class="project-card">
+                    <img src="assets/images/hostel-maintenance.png" alt="Hostel Maintenance Portal" class="project-img">
+                    <div class="project-info">
+                        <h3>Hostel Maintenance Portal</h3>
+                        <p>A digital platform for registering and tracking hostel maintenance complaints, ensuring
+                            faster resolution and transparency.</p>
+                        <div class="project-tags">
+                            <span class="tag">MERN Stack</span>
+                            <span class="tag">Complaint Tracking</span>
+                            <span class="tag">Admin Dashboard</span>
+                        </div>
+                        <a href="projects/hostel-maintenance/index.html" class="btn"
+                            style="padding: 5px 15px; font-size: 0.9em;">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <!-- Project 2: Netflix Subscription -->
+                <div class="project-card">
+                    <img src="assets/images/netflix.png" alt="Netflix Subscription System" class="project-img">
+                    <div class="project-info">
+                        <h3>Netflix Subscription Management</h3>
+                        <p>A Scalable MERN stack application for managing Netflix subscriptions, tiers, and user
+                            accounts.</p>
+                        <div class="project-tags">
+                            <span class="tag">MERN Stack</span>
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">React</span>
+                        </div>
+                        <a href="projects/netflix-subscription/index.html" class="btn"
+                            style="padding: 5px 15px; font-size: 0.9em;">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 3: Exam Seating Arrangement -->
+                <div class="project-card">
+                    <img src="assets/images/exam-seating.png"
+                        onerror="this.src='https://via.placeholder.com/400x200?text=Exam+Seating'"
+                        alt="Exam Seating System" class="project-img">
+                    <div class="project-info">
+                        <h3>Exam Seating Arrangement</h3>
+                        <p>Optimized automated system for exam hall allocation and student seating management.</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">PostgreSQL</span>
+                        </div>
+                        <a href="projects/exam-seating/index.html" class="btn"
+                            style="padding: 5px 15px; font-size: 0.9em;">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 4: SIH Asha Workers Portal -->
+                <div class="project-card">
+                    <img src="assets/images/sih-asha.png"
+                        onerror="this.src='https://via.placeholder.com/400x200?text=Telemedicine+Portal'"
+                        alt="SIH Asha Workers Portal" class="project-img">
+                    <div class="project-info">
+                        <h3>Telemedicine for Asha Workers</h3>
+                        <p>Connecting rural patients with doctors through a streamlined telemedicine interface.</p>
+                        <div class="project-tags">
+                            <span class="tag">React 19</span>
+                            <span class="tag">Tailwind</span>
+                            <span class="tag">WebRTC</span>
+                        </div>
+                        <a href="projects/sih-asha-workers/index.html" class="btn"
+                            style="padding: 5px 15px; font-size: 0.9em;">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 5: Cevi Project -->
+                <div class="project-card">
+                    <img src="assets/images/cevi-project.png"
+                        onerror="this.src='https://via.placeholder.com/400x200?text=Cevi+Project'" alt="Cevi Project"
+                        class="project-img">
+                    <div class="project-info">
+                        <h3>Cevi Project</h3>
+                        <p>Computer Vision based project using PyTorch for advanced image analysis.</p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">Computer Vision</span>
+                        </div>
+                        <a href="projects/cevi-project/index.html" class="btn"
+                            style="padding: 5px 15px; font-size: 0.9em;">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learnings Section -->
+    <section id="learnings">
+        <div class="container">
+            <h2 class="section-title">Learnings & Assignments</h2>
+            <div class="projects-grid">
+                <!-- Assignment 5: MERN Stack App -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>Assignment 5: MERN Stack App</h3>
+                        <p><strong>Netflix Subscription System (Structured Enquiry)</strong></p>
+                        <p>
+                            <strong>Project Overview:</strong> End-to-end CRUD application with User Authentication and
+                            Full Stack integration.
+                            Allows users to browse tiers and manage subscriptions.
+                        </p>
+                        <p style="font-size: 0.9em; color: var(--text-light);"><em>Reflection:</em> Real-world
+                            full-stack experience.</p>
+                        <a href="projects/netflix-subscription/index.html" class="btn" style="margin-top: 10px;">View
+                            Assignment Details</a>
+                    </div>
+                </div>
+
+                <!-- Assignment 1 -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>Assignment 1: Responsive Website</h3>
+                        <p><strong>Personal Blog Website</strong></p>
+                        <p>A responsive blog website using HTML, CSS, and Bootstrap with grid-based layout and
+                            animations.</p>
+                        <p style="font-size: 0.9em; color: var(--text-light);"><em>Reflection:</em> Improved
+                            understanding of layouts and styling.</p>
+                        <a href="assignments/assignment1.html" class="btn" style="margin-top: 10px;">View Demo</a>
+                    </div>
+                </div>
+
+                <!-- Assignment 2 -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>Assignment 2: To-Do List App</h3>
+                        <p><strong>JavaScript DOM Evaluation</strong></p>
+                        <p>Dynamic task management using DOM manipulation and local storage handling.</p>
+                        <p style="font-size: 0.9em; color: var(--text-light);"><em>Reflection:</em> Learned event
+                            handling and state persistence.</p>
+                        <a href="assignments/assignment2.html" class="btn" style="margin-top: 10px;">View Demo</a>
+                    </div>
+                </div>
+
+                <!-- Assignment 3 -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>Assignment 3: RESTful API</h3>
+                        <p><strong>Blog / Notes Backend (Node.js)</strong></p>
+                        <p>Backend API for CRUD operations using Express.js and Middleware validation.</p>
+                        <p style="font-size: 0.9em; color: var(--text-light);"><em>Reflection:</em> Understood backend
+                            architecture.</p>
+                        <a href="assignments/assignment3.html" class="btn" style="margin-top: 10px;">View Demo</a>
+                    </div>
+                </div>
+
+                <!-- Assignment 4 -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>Assignment 4: React App</h3>
+                        <p><strong>Movie Search / Weather Dashboard</strong></p>
+                        <p>Single Page Application (SPA) using React Hooks, third-party APIs, and dynamic rendering.</p>
+                        <p style="font-size: 0.9em; color: var(--text-light);"><em>Reflection:</em> Improved
+                            component-based thinking.</p>
+                        <a href="assignments/assignment4.html" class="btn" style="margin-top: 10px;">View Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Reflections / Key Takeaways -->
+    <section id="reflections" style="background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);">
+        <div class="container">
+            <h2 class="section-title">Key Takeaways</h2>
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.1em; line-height: 1.8; color: var(--text-dark); margin-bottom: 20px;">
+                    Throughout my academic journey and project work, I've learned that technology is best used when it
+                    solves real human problems.
+                    From digitizing hostel complaints to enabling rural telemedicine, every line of code I write is
+                    aimed at creating efficiency and impact.
+                </p>
+                <p style="font-size: 1.1em; line-height: 1.8; color: var(--text-dark);">
+                    I am excited to continue this journey, tackling more complex challenges in Full Stack Development
+                    and AI, and contributing to meaningful software solutions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- References Section -->
+    <section id="references" style="padding: 40px 0; background-color: var(--white);">
+        <div class="container">
+            <h2 class="section-title">References</h2>
+            <ul style="list-style: none; text-align: center; color: var(--text-dark); font-size: 1.1em;">
+                <li>[1] Course Material: Web Technologies & Software Engineering</li>
+                <li>[2] Online Documentation: MDN Web Docs, React.dev, MongoDB Docs</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-info">
+                <p>Feel free to reach out for collaborations or just a friendly hello!</p>
+                <div style="margin: 20px 0;">
+                    <a href="mailto:krohidasshenoy123@gmail.com"
+                        style="color: #667eea; text-decoration: none; font-size: 1.2em;">
+                        <i class="fas fa-envelope" style="margin-right: 10px;"></i> krohidasshenoy123@gmail.com
+                    </a>
+                </div>
+                <!-- Resume Button -->
+                <a href="#" class="btn"
+                    style="margin-top: 20px; text-transform: uppercase; font-size: 0.9em; letter-spacing: 1px;"><i
+                        class="fas fa-download"></i> Download Resume</a>
+            </div>
+            <div class="social-links" style="margin-top: 30px;">
+                <a href="https://github.com/Rohi-21" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/k-rohidas-shenoy-23411a330/" target="_blank" title="LinkedIn"><i
+                        class="fab fa-linkedin"></i></a>
+                <a href="#" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 K Rohidas Shenoy. All rights reserved.</p>
+        <p>Hosted on GitHub Pages | USN: 01FE23BCS240</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" id="back-to-top" title="Back to Top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- JavaScript -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
