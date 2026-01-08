@@ -587,3 +587,8 @@ footer p {
     background: var(--secondary);
     transform: translateY(-5px);
 }
+
+/* Profile Image Fixes */
+.profile-img { width: 100% !important; height: 100% !important; border: none !important; box-shadow: none !important; }
+.profile-placeholder { overflow: hidden; }
+.profile-placeholder:hover .profile-img { transform: scale(1.1); }
